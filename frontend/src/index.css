@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+input, select, textarea, button {
+  @apply border border-slate-700 bg-slate-900 text-slate-100;
+}
+
+button:hover {
+  @apply bg-slate-800;
+}

@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: backtestdb
+      POSTGRES_USER: backtest_user
+      POSTGRES_PASSWORD: backtest_pass
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://backtest_user:backtest_pass@db:5432/backtestdb
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+volumes:
+  db-data:
